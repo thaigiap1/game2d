@@ -1,0 +1,11 @@
+package network.inetwork;
+
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import network.Message;
+
+public interface IMessageSendCollect {
+    public Message readMessage(ISession var1, DataInputStream var2) throws Exception;
+    public void doSendMessage(ISession var1, DataOutputStream var2, Message var3) throws Exception;
+}
