@@ -1,0 +1,18 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build game2d",
+            "type": "shell",
+            "command": "$sources = Get-ChildItem -Path '${workspaceFolder}\\src' -Recurse -Filter '*.java' | ForEach-Object { $_.FullName }; New-Item -ItemType Directory -Force -Path '${workspaceFolder}\\bin' | Out-Null; & javac -encoding UTF-8 -cp '${workspaceFolder}\\lib\\*' -d '${workspaceFolder}\\bin' $sources; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$javac",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

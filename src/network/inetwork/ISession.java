@@ -10,7 +10,7 @@ public interface ISession {
     public ISession startSend();
 
     public boolean isConnected();
-
+    public void disconnect();
     //key
     public void sendKey() throws Exception;
     public byte[] getKey();

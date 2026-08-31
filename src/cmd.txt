@@ -1,0 +1,27 @@
+push code:
+
+git add .
+git commit -m "mô tả thay đổi"
+git push
+
+Ví dụ:
+git add .
+git commit -m "Add login handler"
+git push
+
+Flow từ giờ rất đơn giản:
+
+Sửa code
+   ↓
+git add .
+   ↓
+git commit -m "..."
+   ↓
+git push
+   ↓
+GitHub được cập nhật
+
+
+
+
+git pull = dùng những lần sau để lấy code mới.

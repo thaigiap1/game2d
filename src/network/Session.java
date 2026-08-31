@@ -1,13 +1,11 @@
 package network;
-import network.inetwork.IMessageSendCollect;
-import network.inetwork.ISession;
-import network.inetwork.IKeySessionHandler;
-import network.inetwork.IMessageHandler;
-
-
 import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.net.SocketException;
+import network.inetwork.IKeySessionHandler;
+import network.inetwork.IMessageHandler;
+import network.inetwork.IMessageSendCollect;
+import network.inetwork.ISession;
 import utils.StringUtil;
 
 public class Session implements ISession{
@@ -111,5 +109,16 @@ public class Session implements ISession{
         if (this.isConnected() && msg != null) {
             this.sender.sendMessage(msg);
         }
+    }
+
+       @Override
+    public boolean sentKey() {
+        return this.sentKey;
+    }
+    @Override
+    public void disconnect(){
+        this.connected = false;
+        this.sentKey = false;
+        
     }
 }

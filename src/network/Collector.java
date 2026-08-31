@@ -40,7 +40,8 @@ public final class Collector implements Runnable {
                 if(msg.command == -27){
                     this.session.sendKey();
                 }else {
-                   // this.messageHandler.onMessage(this.session, msg);
+                    System.out.println("đã nhận -29");
+                   this.messageHandler.onMessage(this.session, msg);
                 }
             }
         }catch(Exception e){

@@ -31,6 +31,18 @@ public class Message implements IMessage{
         return this.dos;
     }
     @Override
+    public DataInputStream reader() {
+        return this.dis;
+    }
+    @Override
+    public byte readByte() throws IOException {
+        return this.reader().readByte();
+    }
+    @Override
+    public String readUTF() throws IOException {
+        return this.reader().readUTF();
+    }
+    @Override
     public void cleanup(){
         try{
             if(this.is != null){
@@ -53,5 +65,12 @@ public class Message implements IMessage{
     public byte[] getData() {
         return this.os.toByteArray();
     }
-
+    @Override
+    public void writeUTF(String str) throws IOException {
+        this.writer().writeUTF(str);
+    }
+    @Override
+    public void writeByte(int v) throws IOException {
+        this.writer().writeByte(v);
+    }
 }

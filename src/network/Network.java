@@ -18,6 +18,8 @@ public class Network implements INetwork {
     private IServerClose serverClose;
     private Thread loopServer;
     private boolean randomKey;
+    private SessionManager sessionManager;
+
     public static Network gI(){
         if(instance == null){
             instance = new Network();
@@ -33,6 +35,7 @@ public class Network implements INetwork {
     public INetwork init(){
         try{
             this.selector = Selector.open();
+            this.sessionManager = SessionManager.gI();
         }catch(IOException e){
             System.out.println(e.toString());
         }
@@ -81,7 +84,7 @@ public class Network implements INetwork {
                     //tạo session
                     ISession session = SessionFactory.gI().cloneSession(sessionClone, socket);
                     this.acceptHandler.sessionInit(session);
-
+                    this.sessionManager.putSession(session);
                 }
                 this.selector.selectedKeys().clear();
             }catch(IOException e){

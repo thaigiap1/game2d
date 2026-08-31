@@ -1,5 +1,5 @@
 package server;
-import java.lang.ModuleLayer.Controller;
+
 
 import network.Network;
 import network.inetwork.*;
@@ -11,13 +11,13 @@ public class ServerManager {
     public static String NAME_SERVER = "Game Server";
     public static String NAME = "Game AI";
 
-    public static final int PORT = 8080;
-
+    public static  int PORT = 8080;
+    public static String IP = "GameOnline";
     private static ServerManager instance;
     public static boolean isRunning;
 
     public ServerManager init(){
-      //  Manager.gI();
+        Manager.gI();
         return this;
     }
     
@@ -27,6 +27,7 @@ public class ServerManager {
         }
         return instance;
     }
+    
     public static void main(String[] args){
         ServerManager.gI().init().run();
     }
@@ -46,7 +47,7 @@ public class ServerManager {
                                 public void sessionInit(ISession session){
                                     // cấu hình session sau khi client vừa connect
                                     session.setSendCollect(new MessageSendCollect()) //-> ai giải mã
-                                           //.setMessageHandler(Controller.gI()) // -> giai mã xong ai xử lý
+                                           .setMessageHandler(Controller.gI()) // -> giai mã xong ai xử lý
                                           
                                            .setKeyHandler(new MyKeyHandler()) //  → Quy định cách xử lý key của Session
                                            .startCollect(); //  → Bắt đầu luồng nhận Message
@@ -57,6 +58,8 @@ public class ServerManager {
                                 //    // Client.gI().kickSession((MySession) session);  //→ Xóa/kick Session khỏi hệ thống Client
                            
                                 // }
+                                
+
                            }
                        )
                         .setTypeSessionClone(MySession.class)  //→ Quy định Session được tạo là MySession
